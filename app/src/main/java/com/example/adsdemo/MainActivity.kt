@@ -19,22 +19,15 @@ import com.unity3d.services.banners.BannerErrorInfo
 import com.unity3d.services.banners.BannerView
 import com.unity3d.services.banners.UnityBannerSize
 
-/**
- * إعدادات Unity Ads — القيم مأخوذة من الـ Placements في لوحة تحكم Unity.
- */
 object AdsConfig {
     const val GAME_ID = "6043972"
     const val BANNER_PLACEMENT = "Banner_Android"
     const val INTERSTITIAL_PLACEMENT = "Interstitial_Android"
     const val REWARDED_PLACEMENT = "Rewarded_Android"
-
-    // false = إعلانات حقيقية (production). خليها true مؤقتاً فقط إذا حابب تختبر بدون عرض إعلانات حقيقية.
     const val TEST_MODE = false
-
     var isInitialized = false
 }
 
-/** الصفحة الأولى: خلفية بيضاء + أزرار الإعلانات + بانر + زر تنقل للصفحة الثانية */
 class MainActivity : Activity() {
 
     private var bannerView: BannerView? = null
@@ -125,6 +118,10 @@ class MainActivity : Activity() {
                 Log.d(tag, "Banner loaded")
             }
 
+            override fun onBannerShown(bannerAdView: BannerView?) {
+                Log.d(tag, "Banner shown")
+            }
+
             override fun onBannerClick(bannerAdView: BannerView?) {}
 
             override fun onBannerFailedToLoad(bannerAdView: BannerView?, errorInfo: BannerErrorInfo?) {
@@ -183,7 +180,6 @@ class MainActivity : Activity() {
     }
 }
 
-/** الصفحة الثانية: خلفية بيضاء + زر رجوع */
 class SecondActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
